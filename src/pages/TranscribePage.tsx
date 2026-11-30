@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react"
 import { AudioUploader } from "@/components/AudioUploader"
 import { AudioPlayer } from "@/components/AudioPlayer"
+import { SampleAudioCard } from "@/components/SampleAudioCard"
 import { transcribeAudio } from "@/services/api"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -108,6 +109,18 @@ export function TranscribePage() {
     setTranscriptionText(null)
     setTtsAvailable(true)
     setProgress(0)
+  }
+
+  const handleLoadSample = async () => {
+    try {
+      const res = await fetch("/audio.aac")
+      if (!res.ok) throw new Error(`Failed to load sample: ${res.statusText}`)
+      const blob = await res.blob()
+      const file = new File([blob], "sample-als-audio.aac", { type: "audio/aac" })
+      handleAudioSelected(file)
+    } catch (err) {
+      console.error("Failed to load sample audio:", err)
+    }
   }
 
   const handleTranscribe = async () => {
@@ -218,10 +231,29 @@ export function TranscribePage() {
             <CardContent className="space-y-6">
               {/* Uploader Box */}
               {!selectedFile ? (
-                <AudioUploader
-                  onAudioSelected={handleAudioSelected}
-                  disabled={isBusy}
-                />
+                <div className="space-y-6">
+                  <AudioUploader
+                    onAudioSelected={handleAudioSelected}
+                    onUseSample={handleLoadSample}
+                    disabled={isBusy}
+                  />
+
+                  {/* Sample Audio Section */}
+                  <div className="space-y-3 pt-1">
+                    <div className="flex items-center gap-3">
+                      <div className="h-px flex-1 bg-border/60" />
+                      <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-1">
+                        Or Try With A Demo Sample
+                      </span>
+                      <div className="h-px flex-1 bg-border/60" />
+                    </div>
+
+                    <SampleAudioCard
+                      onSelectSample={handleAudioSelected}
+                      disabled={isBusy}
+                    />
+                  </div>
+                </div>
               ) : (
                 <div className="space-y-4">
                   {/* Native HTML5 Audio Player for source file */}

@@ -1,16 +1,17 @@
 import React, { useRef, useState } from "react"
-import { UploadCloud, Music, FileAudio, AlertCircle } from "lucide-react"
+import { UploadCloud, Music, FileAudio, AlertCircle, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface AudioUploaderProps {
   onAudioSelected: (file: File) => void
+  onUseSample?: () => void
   disabled?: boolean
 }
 
 const SUPPORTED_EXTENSIONS = [".wav", ".mp3", ".ogg", ".m4a", ".flac", ".aac", ".webm"]
 const MAX_FILE_SIZE_MB = 50 // 50MB reasonable cap for speech recordings
 
-export function AudioUploader({ onAudioSelected, disabled }: AudioUploaderProps) {
+export function AudioUploader({ onAudioSelected, onUseSample, disabled }: AudioUploaderProps) {
   const [isDragging, setIsDragging] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
@@ -115,7 +116,7 @@ export function AudioUploader({ onAudioSelected, disabled }: AudioUploaderProps)
           Drag and drop your audio recording, or click to browse. Supports dysarthric & ALS speech samples.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-2">
           <Button
             type="button"
             variant="secondary"
@@ -130,6 +131,23 @@ export function AudioUploader({ onAudioSelected, disabled }: AudioUploaderProps)
             <Music className="w-4 h-4" />
             Select Audio File
           </Button>
+
+          {onUseSample && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation()
+                onUseSample()
+              }}
+              disabled={disabled}
+              className="gap-1.5 font-medium border-primary/30 text-primary hover:bg-primary/10 hover:text-primary"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Try Sample Audio
+            </Button>
+          )}
         </div>
 
         <p className="text-xs text-muted-foreground/80 mt-2 font-mono">

@@ -1,6 +1,7 @@
 import { Cpu, ShieldCheck, MessageSquare, AudioLines, Sparkles, Mic } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { SampleAudioCard } from "@/components/SampleAudioCard"
 
 export function AboutPage() {
   return (
@@ -49,6 +50,15 @@ export function AboutPage() {
             </p>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Embedded Sample Audio */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-bold tracking-tight">Sample Dysarthric Audio</h2>
+          <span className="text-xs text-muted-foreground">TORGO Speech Dataset</span>
+        </div>
+        <SampleAudioCard showTryLink={true} />
       </div>
 
       {/* Platform Architecture */}
