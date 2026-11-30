@@ -1,0 +1,1 @@
+ssh -i "ssh-key-2026-09-29.key" ubuntu@92.4.94.24
